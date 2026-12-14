@@ -15,4 +15,6 @@ Carreaux JSON des lieux touristiques et de proximité de France, utilisés par l
 Les photos affichées dans l'application ne sont pas stockées ici : elles viennent de Wikimedia Commons, avec auteur et licence affichés.
 
 ## Mise à jour
-`scripts/` contient la chaîne complète (téléchargement DATAtourisme sur data.gouv.fr + extrait OpenStreetMap France, fusion des doublons, découpage). Rafraîchissement hebdomadaire.
+`scripts/update.sh <dossier>` refait toute la chaîne : téléchargement de DATAtourisme (data.gouv.fr) et de l'extrait OpenStreetMap France, fusion des doublons, découpage en tuiles, puis publication (un seul commit, l'historique est remplacé pour garder le dépôt léger). Environ 15 minutes, aucun service payant.
+
+Rafraîchissement prévu chaque semaine. `ci/update.yml` est le modèle GitHub Actions équivalent, à activer dans `.github/workflows/` quand le jeton aura le droit « workflow ».

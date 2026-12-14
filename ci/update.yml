@@ -1,0 +1,21 @@
+# Modèle GitHub Actions (à placer dans .github/workflows/update.yml quand le jeton GitHub
+# aura le droit « workflow » : gh auth refresh -s workflow). Chaque lundi vers 4 h (heure de Paris).
+name: Mise à jour hebdomadaire
+on:
+  schedule: [{ cron: "0 3 * * 1" }]
+  workflow_dispatch: {}
+permissions: { contents: write }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install osmium shapely
+      - run: |
+          mkdir -p scripts && cp site/scripts/*.py scripts/
+          git -C site config user.name "vdv-bot" && git -C site config user.email "actions@users.noreply.github.com"
+          PYTHON=python bash site/scripts/update.sh "$PWD"
